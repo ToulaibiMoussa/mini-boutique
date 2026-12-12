@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Success(){return <section className="checkout-wrap"><div className="result-card"><span className="result-icon">✳</span><div className="eyebrow">SIMULATION UNIQUEMENT</div><h1>Quel joli <em>succès !</em></h1><p>Ceci est un aperçu de la page de succès. Aucun paiement n’a été effectué et aucune commande n’a été créée.</p><Link href="/#collection" className="button button-dark">Retour à la boutique <span>↗</span></Link></div></section>}
