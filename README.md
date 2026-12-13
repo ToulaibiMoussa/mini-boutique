@@ -25,3 +25,11 @@ Dans Vercel, les vraies variables se définissent dans **Project → Settings �
 - `POST /api/paiement/creer` ne reçoit que `productId`, retrouve le prix et le produit côté serveur et répond 501 tant que le fournisseur n'est pas intégré.
 - `POST /api/paiement/confirmation` conserve le corps brut et refuse toutes les notifications (501) tant que leur signature n'est pas vérifiée.
 - Avant la mise en production commerciale : implémenter le prestataire avec ses documents officiels, validation et authentification des notifications, vérification du montant et de la devise côté serveur, stockage durable des commandes, contrôle des doublons (idempotence), protection des routes, et vérification serveur de l'état réel avant toute confirmation ou livraison. Les URLs de succès/échec seules ne constituent jamais une preuve. Adapter la devise, les frais et les obligations légales au marché.
+
+## Test SasPay Sandbox uniquement
+
+Cette version d'essai active le checkout uniquement si `VERCEL_ENV=preview`, avec une clé `SASPAY_API_KEY` commençant par `sk_test_`. Le serveur appelle exclusivement `https://sandbox-api.saspay.me/api/v1` et n'accepte comme redirection que `sandbox-checkout.saspay.me` ; ne changez jamais cette adresse pour tester. L'environnement est déterminé par l'hôte appelé, pas seulement par le préfixe de la clé. Renseignez la clé seulement dans les variables Vercel **Preview**, puis déployez une branche non-main. La production reste désactivée, même si une clé y était placée.
+
+Le retour test utilise un cookie temporaire signé et revérifie le statut de session et la transaction auprès de SasPay, avec devise et prix serveur ; ce n'est pas un système de commande. La page de paiement Sandbox est créée avec des coordonnées factices. Certains parcours Sandbox peuvent ne pas rediriger automatiquement ; aucun webhook n'est configuré. Les aperçus Vercel peuvent nécessiter une authentification, ce qui peut empêcher des notifications externes.
+
+Cette démo n'enregistre pas de commandes durables, ne traite pas les webhooks et ne permet pas de paiement réel. Il faudra une base durable, des webhooks signés, l'idempotence, le rapprochement fiable, la sécurité, la protection de la route de création et des tests approfondis avant toute utilisation réelle. Aucune intégration réelle n'est activée.
