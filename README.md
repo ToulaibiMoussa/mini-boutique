@@ -33,3 +33,9 @@ Cette version d'essai active le checkout uniquement si `VERCEL_ENV=preview`, ave
 Le retour test utilise un cookie temporaire signé et revérifie le statut de session et la transaction auprès de SasPay, avec devise et prix serveur ; ce n'est pas un système de commande. La page de paiement Sandbox est créée avec des coordonnées factices. Certains parcours Sandbox peuvent ne pas rediriger automatiquement ; aucun webhook n'est configuré. Les aperçus Vercel peuvent nécessiter une authentification, ce qui peut empêcher des notifications externes.
 
 Cette démo n'enregistre pas de commandes durables, ne traite pas les webhooks et ne permet pas de paiement réel. Il faudra une base durable, des webhooks signés, l'idempotence, le rapprochement fiable, la sécurité, la protection de la route de création et des tests approfondis avant toute utilisation réelle. Aucune intégration réelle n'est activée.
+
+## Vérifier un test en attente ou en échec
+
+Après avoir démarré un test Sandbox, si SasPay reste sur sa page ou ne revient pas automatiquement, revenir à la boutique dans le même navigateur et sur la même adresse d’aperçu, puis cliquer « Vérifier le dernier test lancé ». La page de statut interroge SasPay lors de son ouverture ou d’un clic sur « Actualiser le statut ». Le résultat reste limité au dernier test du navigateur pendant 24 h : ce n'est pas une commande enregistrée. Le numéro de test se terminant par 9 peut rester en attente indéfiniment ; 0 simule un succès, 1 un échec. Le statut peut ne pas refléter une tentative de paiement rejetée que SasPay n'attache pas à la session : dans ce cas, consulter le tableau de bord Sandbox.
+
+Le webhook est volontairement désactivé (501), aucun traitement automatique ou base persistante n’existe. Ne pas enregistrer cette URL chez SasPay avant qu’une implémentation avec stockage durable, protection et vérification de signature soit livrée et testée. La production réelle reste interdite.
